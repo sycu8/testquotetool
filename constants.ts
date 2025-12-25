@@ -1,0 +1,153 @@
+import { PricingItem, PricingCategory } from './types';
+
+export const PRICING_ITEMS: PricingItem[] = [
+  // Core & WAF
+  {
+    id: 'waf_base',
+    name: 'WAF - Base Fee',
+    unit: 'Instance',
+    unitPriceUSD: 700,
+    category: PricingCategory.CORE,
+    isBaseFee: true,
+  },
+  {
+    id: 'primary_domain',
+    name: 'Primary Domains',
+    description: 'Unlimited subdomains',
+    unit: 'Zones',
+    unitPriceUSD: 350,
+    category: PricingCategory.CORE,
+    associatedBaseFeeId: 'waf_base',
+  },
+  {
+    id: 'secondary_domain',
+    name: 'Secondary Domains',
+    description: 'For dev/staging',
+    unit: 'Zones',
+    unitPriceUSD: 10,
+    category: PricingCategory.CORE,
+    associatedBaseFeeId: 'waf_base',
+  },
+  {
+    id: 'l7_traffic',
+    name: 'L7 Data Transfer',
+    description: 'Traffic + Smart Shield Argo',
+    unit: 'TB',
+    unitPriceUSD: 80,
+    category: PricingCategory.CORE,
+    associatedBaseFeeId: 'waf_base',
+  },
+  {
+    id: 'http_requests',
+    name: 'HTTP Requests',
+    unit: 'Million reqs',
+    unitPriceUSD: 0.5,
+    category: PricingCategory.CORE,
+    associatedBaseFeeId: 'waf_base',
+  },
+  
+  // Security
+  {
+    id: 'adv_ddos',
+    name: 'Advanced L7 DDoS Protection',
+    unit: 'Instance',
+    unitPriceUSD: 1440,
+    category: PricingCategory.SECURITY,
+    isBaseFee: true,
+  },
+  {
+    id: 'acm',
+    name: 'Advanced Certificate Manager',
+    unit: 'ACM',
+    unitPriceUSD: 40,
+    category: PricingCategory.SECURITY,
+  },
+  {
+    id: 'cust_ssl',
+    name: 'Customer SSL Certificate',
+    unit: 'Certificate',
+    unitPriceUSD: 300,
+    category: PricingCategory.SECURITY,
+  },
+  {
+    id: 'payload_inspection',
+    name: 'Payload Inspection',
+    unit: 'Instance',
+    unitPriceUSD: 10, 
+    category: PricingCategory.SECURITY,
+    associatedBaseFeeId: 'waf_base',
+  },
+  {
+    id: 'api_shield_base',
+    name: 'API Shield Base Fee',
+    unit: 'Instance',
+    unitPriceUSD: 1500,
+    category: PricingCategory.SECURITY,
+    isBaseFee: true,
+  },
+  {
+    id: 'api_shield_req',
+    name: 'API Shield Requests',
+    unit: 'Million reqs',
+    unitPriceUSD: 5,
+    category: PricingCategory.SECURITY,
+    associatedBaseFeeId: 'api_shield_base',
+  },
+  {
+    id: 'adv_rate_base',
+    name: 'Adv. Rate Limiting Base Fee',
+    unit: 'Instance',
+    unitPriceUSD: 700,
+    category: PricingCategory.SECURITY,
+    isBaseFee: true,
+  },
+  {
+    id: 'adv_rate_req',
+    name: 'Adv. Rate Limiting Requests',
+    unit: 'Million reqs',
+    unitPriceUSD: 20,
+    category: PricingCategory.SECURITY,
+    associatedBaseFeeId: 'adv_rate_base',
+  },
+  {
+    id: 'bot_mgmt_base',
+    name: 'Bot Management Base Fee',
+    unit: 'Instance',
+    unitPriceUSD: 1500,
+    category: PricingCategory.SECURITY,
+    isBaseFee: true,
+  },
+  {
+    id: 'bot_mgmt_req',
+    name: 'Bot Management Requests',
+    unit: 'Million reqs',
+    unitPriceUSD: 2,
+    category: PricingCategory.SECURITY,
+    associatedBaseFeeId: 'bot_mgmt_base',
+  },
+
+  // Performance
+  {
+    id: 'static_ip',
+    name: 'Static IP',
+    unit: 'Pair',
+    unitPriceUSD: 3000,
+    category: PricingCategory.PERFORMANCE,
+  },
+  {
+    id: 'lb_endpoint',
+    name: 'Load Balancing Endpoint',
+    unit: 'Endpoint',
+    unitPriceUSD: 150,
+    category: PricingCategory.PERFORMANCE,
+  },
+  {
+    id: 'lb_traffic',
+    name: 'Load Balancing Traffic',
+    unit: 'TB',
+    unitPriceUSD: 2.35,
+    category: PricingCategory.PERFORMANCE,
+  },
+];
+
+export const IMPLEMENTATION_FEE_VND = 300000000;
